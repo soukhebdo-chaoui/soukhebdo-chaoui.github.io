@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>soukhebdo.chaoui</title>
+<meta name="claude:search" content="Guide des souks hebdomadaires de la Chaouia, au Maroc, en français et en arabe. On choisit un jour, on voit les souks ouverts sur une carte, le moyen de transport pour y aller, puis on compare le prix d'un panier entre les souks. Page jaune blé avec sept étals rayés, un par jour. Calendrier de marchés, itinéraire et comparateur de prix.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Readex+Pro:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17152b);--ink:light-dark(#1b1a30,#f7f2e6);--soft:light-dark(#5a5670,#b9b3cc);--line:light-dark(#dcd6c6,#3a3658);--blé:light-dark(#f5bd3f,#4a3410);--mer:light-dark(#12687e,#0e4a5b);--red:light-dark(#b92f26,#ff8a78);--card:light-dark(#fff,#232040)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Readex Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lalezar,"Readex Pro",sans-serif;font-weight:400;line-height:1.08;margin:0}h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(30px,4.6vw,42px)}h3{font-size:25px}p{margin:0}
+.band{padding:clamp(24px,4vw,52px) max(4vw,16px)}.in{max-width:1240px;margin:auto}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 18px;border:0;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:500;text-decoration:none}
+.btn.alt{background:none;color:inherit;border:2px solid currentColor}.soft{color:var(--soft)}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#top{background:var(--blé);padding-bottom:0}
+.bar{display:flex;gap:18px;align-items:center;margin-bottom:26px}.bar b{font:400 26px Lalezar;margin-inline-end:auto}.bar a{text-decoration:none;font-weight:500;padding:10px 0}
+#lang{background:none;border:2px solid currentColor;color:inherit;min-width:88px}
+#days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(3px,1vw,12px);margin-top:24px;align-items:end}
+.day{border:0;padding:0;background:none;text-align:center;transition:transform .2s;transform:translateY(14px)}
+.day i{display:grid;grid-template-columns:repeat(4,1fr);height:clamp(34px,6vw,58px);filter:none}
+.day i u{background:var(--c);border-radius:0 0 99px 99px}.day i u:nth-child(even){background:#fff6e2}
+.day span{display:block;margin:-10px 3px 0;padding:22px 2px 26px;background:light-dark(#fff1cd,#33260f);color:var(--ink)}
+.day strong{display:block;font:400 clamp(16px,2.3vw,28px)/1.1 Lalezar}.day small{font-size:13px}.day .l{display:none}
+.day[aria-pressed=true]{transform:none}.day[aria-pressed=true] span{background:var(--bg)}
+.day:hover{transform:translateY(6px)}.day[aria-pressed=true]:hover{transform:none}
+.day em{display:block;font-style:normal;font-size:13px;font-weight:700;color:var(--red);min-height:20px}
+@media(min-width:760px){.day .l{display:inline}.day .s{display:none}.day small{font-size:16px}}
+@media(max-width:480px){.bar a{display:none}}
+</style>
+<header id="top" class="band"><div class="in">
+<div class="bar"><b data-i="name">soukhebdo.chaoui</b><a href="#carte" data-i="n1">Carte</a><a href="#prix" data-i="n2">Prix</a><button id="lang" class="btn" lang="ar">العربية</button></div>
+<h1 data-i="h1">Quel jour vas-tu au souk ?</h1>
+<div id="days" role="group" aria-label="Jours"></div></div></header>
+<style>
+#carte{padding-top:26px}.two{display:grid;gap:clamp(20px,3vw,40px);margin-top:18px}
+#map{width:100%;height:auto;display:block;border-radius:10px;direction:ltr}#map text{font-family:"Readex Pro",sans-serif;font-weight:700;paint-order:stroke;stroke-width:6px;stroke-linejoin:round}
+#map g[role=button]{cursor:pointer}
+#list{display:grid;gap:8px;margin-bottom:22px}
+.sk{display:flex;gap:14px;align-items:center;text-align:start;width:100%;min-height:60px;padding:10px 16px;border:2px solid var(--line);border-radius:10px;background:var(--card)}
+.sk b{font:400 23px/1.1 Lalezar;flex:1}.sk[aria-pressed=true]{border-color:var(--c);background:var(--c);color:#fff}.sk[aria-pressed=true] .soft{color:#fff}
+#modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:14px 0}
+#modes button{min-height:52px;border:2px solid var(--line);border-radius:8px;background:var(--card);font-weight:500;font-size:14px;padding:4px}
+#modes button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+select{width:100%;min-height:48px;border:2px solid var(--line);border-radius:8px;background:var(--card);padding:8px 12px;margin-top:6px}
+#steps{margin:0 0 16px;padding-inline-start:0;list-style:none}#steps li{position:relative;padding:0 0 12px;padding-inline-start:30px}
+#steps li::before{content:"";position:absolute;inset-inline-start:4px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--red)}
+#steps li:not(:last-child)::after{content:"";position:absolute;inset-inline-start:9px;top:19px;bottom:-7px;width:2px;background:var(--red)}
+#note{margin:8px 0 18px}
+@media(min-width:880px){.two{grid-template-columns:1.05fr 1fr;align-items:start}}
+</style>
+<main><section id="carte" class="band"><div class="in">
+<h2 id="when"></h2>
+<div class="two"><div><svg id="map" viewBox="0 0 640 660" role="group" aria-label="Carte"></svg><p class="soft" style="font-size:14px;margin-top:8px" data-i="mapn">Carte schématique : localités placées selon leurs coordonnées, côte simplifiée.</p></div>
+<div><div id="list"></div>
+<h3 id="go"></h3><p id="note"></p>
+<label for="from" data-i="from">Je pars de</label><select id="from"></select>
+<div id="modes" role="group" aria-label="Transport"></div><ol id="steps"></ol>
+<a id="route" class="btn" target="_blank" rel="noopener"></a></div></div></div></section>
+<style>
+#prix{background:var(--mer);color:#fff}#prix :focus-visible{outline-color:#fff}
+#items h4{font:400 21px/1.1 Lalezar,"Readex Pro",sans-serif;color:#f5bd3f;margin:18px 0 2px}
+.tag{display:inline-block;background:#f5bd3f;color:#1b1a30;font-weight:700;padding:6px 14px;border-radius:6px;margin:14px 0 4px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid #ffffff38}
+.it small{display:block;opacity:.85;font-size:14px}.q{display:flex;align-items:center}.q button{width:44px;height:44px;border:2px solid #fff;border-radius:8px;background:none;color:#fff;font-size:22px;line-height:1}
+.q output{width:38px;text-align:center;font-weight:700}.pu{min-width:74px;text-align:end;font-weight:500}
+.it input{width:92px;min-height:44px;border:0;border-radius:8px;padding:6px 10px;background:#fff;color:#1b1a30}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+#bars button{display:block;width:100%;border:0;background:none;color:#fff;text-align:start;padding:7px 0;min-height:44px}
+#bars .t{display:flex;justify-content:space-between;gap:10px}#bars .b{height:20px;border-radius:4px;background:#8cc3d0;margin-top:3px}
+#bars .min .b{background:#f5bd3f}#bars .min .t{font-weight:700}#bars .cur .t span:first-child{text-decoration:underline;text-underline-offset:4px}
+#scope button{border:2px solid #fff;background:none;color:#fff;min-height:44px;padding:6px 14px;border-radius:8px}#scope button[aria-pressed=true]{background:#fff;color:#12485a}
+</style>
+<section id="prix" class="band"><div class="in"><h2 data-i="ph">Où ton panier coûte-t-il le moins cher ?</h2><p class="tag" id="tag"></p>
+<div class="two"><div><h3 id="ptitle"></h3><div id="items"></div>
+<div class="row"><button id="edit" class="btn alt" hidden></button><button id="cancel" class="btn alt" hidden data-i="cancel">Annuler</button><span id="msg" role="status"></span></div></div>
+<div><div class="row" id="scope" style="margin:0 0 12px"><button data-s="day" data-i="s1">Ce jour-là</button><button data-s="week" data-i="s2">Toute la semaine</button></div><div id="bars"></div></div></div></div></section>
+<style>
+#tips{background:var(--blé)}#tips .g{display:grid;gap:20px 40px;margin:18px 0 0;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+footer p{max-width:75ch;margin-bottom:10px}
+</style>
+<section id="tips" class="band"><div class="in"><h2 data-i="th">Avant de partir</h2><div class="g">
+<div><h3 data-i="t1">Pars tôt</h3><p data-i="t1b">L’activité est surtout matinale. À Oulad Abbou, le bétail se vend dès 3 h et se termine au lever du soleil.</p></div>
+<div><h3 data-i="t2">Confirme le jour</h3><p data-i="t2b">Un souk peut être déplacé ou annulé. Demande à la commune ou à quelqu’un sur place.</p></div>
+<div><h3 data-i="t3">Fixe le prix avant de monter</h3><p data-i="t3b">En grand taxi, demande le prix de la place et l’heure du dernier retour.</p></div></div></div></section></main>
+<footer class="band"><div class="in"><p><b data-i="f1">Projet de Fouad Ayyad, filière CCCSI.</b></p>
+<p class="soft" data-i="f2">Jours des souks relevés dans la presse (Hespress, Libération, La Vie éco, MAP, Ahdath) : à confirmer auprès des communes. Coordonnées : Wikipédia et GeoNames. Gares : ONCF. Les lignes de taxi et de car ne sont pas vérifiées.</p></div></footer>
+<script>
+// ===== VRAIS PRIX (en DH) : à remplir ici =====
+// Une ligne par souk, 14 prix dans cet ordre :
+// tomates, pommes de terre, oignons, oranges, oeufs (30), poulet, blé, huile d'olive, menthe,
+// boeuf, agneau, chebakia, sfenj, dattes
+// Exemple, à copier sans les // et avec de vrais prix :
+//   settat: [6, 5, 5, 4, 42, 18, 4, 75, 2, 100, 120, 50, 2, 40],
+// Noms : berrechid khlouk loulad said bouali rahal mrah yagrine guisser abbou settat freiha borouj soualem
+const VRAIS_PRIX = {
+
+};
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,m=>'&#'+m.charCodeAt(0)+';');
+// Jours : 0 = dimanche. [français, court, arabe, nom du souk, couleur]
+const D=[['Dimanche','Dim','الأحد','Had','#b23f69'],['Lundi','Lun','الاثنين','Tnine','#b92f26'],['Mardi','Mar','الثلاثاء','Tlat','#0f6e5c'],['Mercredi','Mer','الأربعاء','Arbaa','#1b6f93'],['Jeudi','Jeu','الخميس','Khemis','#b8501a'],['Vendredi','Ven','الجمعة','Jemaa','#6b3f7c'],['Samedi','Sam','السبت','Sebt','#8f560c']];
+// Souks : nom, arabe, jours, latitude, longitude, province, note fr, note ar
+const S=[
+{id:'berrechid',n:'Berrechid',a:'برشيد',d:[1],p:[33.2655,-7.5875],v:'Berrechid',f:'Depuis 2022, le souk se trouve à la sortie de la ville, sur la route d’El Gara.',r:'منذ 2022 يوجد السوق خارج وسط المدينة، على طريق الكارة.'},
+{id:'khlouk',n:'Beni Khlouk',g:'Bni Khloug',a:'بني خلوك',d:[1],p:[32.65,-7.383],v:'Settat',f:'Cité parmi les grands souks de la région de Settat.',r:'يُذكر ضمن أكبر أسواق منطقة سطات.'},
+{id:'loulad',n:'Loulad',a:'ثلاثاء الأولاد',d:[2],p:[32.9833,-7.1333],v:'Settat',f:'Le jour est dans le nom : Tlat Loulad, le mardi de Loulad.',r:'اليوم موجود في الاسم: ثلاثاء الأولاد.'},
+{id:'said',n:'Oulad Saïd',a:'أولاد سعيد',d:[3],p:[32.9676,-7.8133],v:'Settat',f:'Cité parmi les grands souks de la région de Settat.',r:'يُذكر ضمن أكبر أسواق منطقة سطات.'},
+{id:'bouali',n:'Oulad Bouali Nouaja',a:'أولاد بوعلي النواجة',d:[3],p:null,v:'Settat',f:'Dans le cercle d’El Borouj. Position exacte à confirmer : il n’est pas placé sur la carte.',r:'في دائرة البروج. الموقع الدقيق يحتاج إلى تأكيد، لذلك لا يظهر على الخريطة.'},
+{id:'rahal',n:'Sidi Mohamed Ben Rahal',a:'سيدي محمد بن رحال',d:[4],p:[32.7775,-7.7725],v:'Settat',f:'À 30 km de Settat par la route nationale 9, direction Marrakech.',r:'على بعد 30 كلم من سطات عبر الطريق الوطنية رقم 9 في اتجاه مراكش.'},
+{id:'mrah',n:'Oulad M’rah',a:'أولاد امراح',d:[4],p:[32.9128,-7.2644],v:'Settat',f:'Un souk rural du pays Mzab, à l’est de Settat.',r:'سوق قروي ببلاد امزاب، شرق سطات.'},
+{id:'yagrine',n:'Beni Yagrine',g:'Bni Yagrine',a:'بني ياكرين',d:[4],p:[32.7125,-7.54],v:'Settat',f:'Un souk rural au sud de Settat.',r:'سوق قروي جنوب سطات.'},
+{id:'guisser',n:'Guisser',a:'كيسر',d:[5],p:[32.7665,-7.4982],v:'Settat',f:'Cité parmi les grands souks de la région de Settat.',r:'يُذكر ضمن أكبر أسواق منطقة سطات.'},
+{id:'abbou',n:'Oulad Abbou',a:'أولاد عبو',d:[5],p:[33.1156,-7.9333],v:'Berrechid',f:'Il existe depuis les années 1930. Le bétail se vend de 3 h jusqu’au lever du soleil.',r:'موجود منذ ثلاثينيات القرن الماضي. تباع الماشية من الثالثة صباحا إلى شروق الشمس.'},
+{id:'settat',n:'Settat',a:'سطات',d:[6,0],p:[33.001,-7.6166],v:'Settat',f:'Deux jours de souk, samedi et dimanche, connus surtout pour le bétail.',r:'سوقان، السبت والأحد، معروفان ببيع الماشية.'},
+{id:'freiha',n:'Oulad Freiha',a:'أولاد فريحة',d:[6],p:[32.6108,-7.625],v:'Settat',f:'Un souk rural au sud de Settat.',r:'سوق قروي جنوب سطات.'},
+{id:'borouj',n:'El Borouj',a:'البروج',d:[0],p:[32.505,-7.19],v:'Settat',f:'L’un des plus grands souks hebdomadaires de la région.',r:'من أكبر الأسواق الأسبوعية في المنطقة.'},
+{id:'soualem',n:'Had Soualem',a:'حد السوالم',d:[0],p:[33.42,-7.85],v:'Berrechid',f:'Les allées sont organisées par type de produit.',r:'الممرات منظمة حسب نوع المنتوج.'}];
+// Villes de départ (gare = train)
+const C=[{id:'casa',n:'Casablanca',a:'الدار البيضاء',p:[33.5883,-7.6114],t:1},{id:'berrechid',n:'Berrechid',a:'برشيد',p:[33.2655,-7.5875],t:1},{id:'settat',n:'Settat',a:'سطات',p:[33.001,-7.6166],t:1},{id:'benahmed',n:'Ben Ahmed',a:'ابن أحمد',p:[33.065,-7.246]},{id:'khouribga',n:'Khouribga',a:'خريبكة',p:[32.8811,-6.9063],t:1},{id:'here',n:'Ma position actuelle',a:'موقعي الحالي',p:null}];
+// Produits : nom, unité, prix de base FICTIF (DH), quantité de départ
+const P=[['Tomates','طماطم','kg','كلغ',6,2],['Pommes de terre','بطاطس','kg','كلغ',5,3],['Oignons','بصل','kg','كلغ',5,1],['Oranges','برتقال','kg','كلغ',4,2],['Œufs','بيض','les 30','30 بيضة',42,0],['Poulet','دجاج','kg','كلغ',18,1],['Blé tendre','قمح لين','kg','كلغ',4,0],['Huile d’olive','زيت الزيتون','litre','لتر',75,0],['Menthe','نعناع','la botte','ربطة',2,1],['Viande de bœuf','لحم البقر','kg','كلغ',100,1],['Viande d’agneau','لحم الغنم','kg','كلغ',120,0],['Chebakia','شباكية','kg','كلغ',50,0],['Sfenj (beignet)','سفنج','la pièce','حبة',2,4],['Dattes','تمر','kg','كلغ',40,0]];
+// Rayons : titre + numéros des produits dans P (ajouter tout nouveau produit à la fin de P)
+const G=[['Légumes et fruits','خضر وفواكه',[0,1,2,3,8]],['Viande et œufs','لحوم وبيض',[9,10,5,4]],['Épicerie','مواد غذائية',[6,7]],['Desserts','حلويات',[11,12,13]]];
+const pad=q=>P.map((p,j)=>q[j]===undefined?p[5]:Math.max(0,+q[j]||0));
+const demo=k=>P.map((p,j)=>{const x=Math.sin((k+1)*12.9+j*78.2)*4375;return Math.max(1,Math.round(p[4]*(.82+.36*(x-Math.floor(x)))*2)/2)});
+const AR={name:'soukhebdo.chaoui',n1:'الخريطة',n2:'الأثمنة',h1:'في أي يوم ستذهب إلى السوق؟',mapn:'خريطة مبسطة: المواقع حسب إحداثياتها، والساحل تقريبي.',from:'سأنطلق من',ph:'أين تكون قفتك أرخص؟',cancel:'إلغاء',s1:'في هذا اليوم',s2:'طوال الأسبوع',th:'قبل الانطلاق',t1:'انطلق باكرا',t1b:'النشاط صباحي في الغالب. في أولاد عبو تباع الماشية من الثالثة صباحا إلى شروق الشمس.',t2:'تأكد من اليوم',t2b:'قد يُنقل السوق أو يُلغى. اسأل الجماعة أو أحد سكان المنطقة.',t3:'اتفق على الثمن قبل الركوب',t3b:'في الطاكسي الكبير، اسأل عن ثمن المقعد وعن آخر موعد للعودة.',f1:'مشروع Fouad Ayyad، شعبة CCCSI.',f2:'أيام الأسواق مأخوذة من الصحافة (هسبريس، ليبراسيون، لافي إيكو، وكالة المغرب العربي للأنباء، أحداث) ويجب تأكيدها لدى الجماعات. الإحداثيات: ويكيبيديا وGeoNames. المحطات: ONCF. خطوط الطاكسي والحافلات غير مؤكدة.'};
+document.querySelectorAll('[data-i]').forEach(e=>e.dataset.fr=e.textContent);
+let st={l:'fr',day:new Date().getDay(),sk:null,from:'casa',mode:null,q:P.map(p=>p[5]),scope:'week',edit:false,draft:null},saved={...VRAIS_PRIX},db=null;
+try{const o=JSON.parse(localStorage.getItem('souk')||'{}');if(o.l)st.l=o.l;if(C.some(c=>c.id===o.from))st.from=o.from;if(Array.isArray(o.q))st.q=pad(o.q)}catch{}
+const keep=()=>{try{localStorage.setItem('souk',JSON.stringify({l:st.l,from:st.from,q:st.q}))}catch{}};
+const L=(f,a)=>st.l==='ar'?a:f,nm=o=>L(o.n,o.a),dn=i=>L(D[i][0],D[i][2]),of=i=>S.filter(s=>s.d.includes(i)),cur=()=>S.find(s=>s.id===st.sk);
+const price=s=>demo(S.indexOf(s)).map((x,j)=>saved[s.id]?.[j]??x),dh=x=>`${(Math.round(x*2)/2).toLocaleString('fr-FR')} ${L('DH','درهم')}`;
+const km=(a,b)=>{const r=Math.PI/180,h=Math.sin((b[0]-a[0])*r/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin((b[1]-a[1])*r/2)**2;return Math.round(12742*Math.asin(Math.sqrt(h)))};
+const X=l=>(l+8.2)*455,Y=l=>(33.72-l)*505;
+function pick(d){st.day=d;const c=of(d);if(!c.some(s=>s.id===st.sk))st.sk=c[0].id;st.edit=false;st.draft=null;st.mode=null;draw()}
+function days(){const now=new Date().getDay();$('days').innerHTML=[1,2,3,4,5,6,0].map(i=>`<button class="day" style="--c:${D[i][4]}" data-d="${i}" aria-pressed="${i===st.day}"><em>${i===now?L('Aujourd’hui','اليوم'):''}</em><i aria-hidden="true"><u></u><u></u><u></u><u></u></i><span><strong><span class="l" style="all:unset">${''}</span>${esc(innerWidth<760&&st.l==='fr'?D[i][1]:dn(i))}</strong><small>${st.l==='fr'?D[i][3]:['','سوق واحد','سوقان','3 أسواق'][of(i).length]}</small></span></button>`).join('')}
+function when(){const t=new Date(),n=(st.day-t.getDay()+7)%7,d=new Date(t.getFullYear(),t.getMonth(),t.getDate()+n),s=new Intl.DateTimeFormat(st.l==='ar'?'ar-MA':'fr-FR',{weekday:'long',day:'numeric',month:'long'}).format(d),c=of(st.day).length;$('when').textContent=L(`${c} souk${c>1?'s':''} ${n?'le':'aujourd’hui,'} ${s}`,`أسواق ${n?'':'اليوم، '}${s}`)}
+function map(){const c=D[st.day][4],o=C.find(x=>x.id===st.from),k=cur(),sea='light-dark(#8fd0dc,#0e4a5b)',halo='light-dark(#f8dc92,#3a2c12)',ink='var(--ink)';
+ let h=`<rect width="640" height="660" fill="${halo}"/>`;for(let i=0;i<26;i++){const x=(i*173)%640,y=(i*97)%660;h+=`<rect x="${x}" y="${y}" width="${60+i*7%50}" height="26" rx="3" transform="rotate(-20 ${x} ${y})" fill="${i%3?'light-dark(#f2cd70,#443416)':'light-dark(#d6cf7c,#39391c)'}"/>`}
+ const co=[[33.80,-7.05],[33.70,-7.38],[33.61,-7.62],[33.47,-7.88],[33.35,-8.2],[33.29,-8.34]].map(q=>X(q[1])+' '+Y(q[0]));h+=`<path d="M${co.join('L')}L-60 -60Z" fill="${sea}" stroke="light-dark(#fff,#8fd0dc)" stroke-width="5"/><text x="22" y="44" font-size="22" fill="${ink}" stroke="none" style="font-weight:500">${L('Océan Atlantique','المحيط الأطلسي')}</text>`;
+ if(o.p&&k.p&&(o.p[0]!==k.p[0]))h+=`<path d="M${X(o.p[1])} ${Y(o.p[0])}L${X(k.p[1])} ${Y(k.p[0])}" stroke="${ink}" stroke-width="4" stroke-dasharray="4 11" stroke-linecap="round"/>`;
+ const on=of(st.day);S.forEach(s=>{if(s.p&&!on.includes(s))h+=`<circle cx="${X(s.p[1])}" cy="${Y(s.p[0])}" r="6" fill="${ink}" opacity=".35"/>`});
+ const lab=(x,y,t,z)=>{const left=x>400&&t.length>11||x>520;return `<text x="${x+(left?-1:1)*z}" y="${y+8}" font-size="${z>20?26:21}" text-anchor="${left?'end':'start'}" fill="${ink}" stroke="${halo}">${esc(t)}</text>`};
+ if(o.p){const x=X(o.p[1]),y=Y(o.p[0]);h+=`<rect x="${x-10}" y="${y-10}" width="20" height="20" rx="4" fill="${ink}"/>`;if(!on.some(s=>s.id===o.id))h+=lab(x,y,nm(o),18)}
+ on.forEach(s=>{if(!s.p)return;const x=X(s.p[1]),y=Y(s.p[0]),z=s===k?1.35:1;h+=`<g role="button" tabindex="0" data-s="${s.id}" aria-label="${esc(nm(s))}"><circle cx="${x}" cy="${y}" r="32" fill="transparent"/><g transform="translate(${x} ${y}) scale(${z})"><path d="M-17 14V-2H17V14Z" fill="#6b3f27"/><path d="M0 -24L-23 0H23Z" fill="${c}"/><path d="M0 -24L-8 0H8Z" fill="#fff6e2"/></g>${s.id==='rahal'?lab(x-4,y-24,nm(s),24):lab(x,y,nm(s),s===k?38:32)}</g>`});$('map').innerHTML=h}
+function list(){const o=C.find(x=>x.id===st.from);$('list').innerHTML=of(st.day).map(s=>`<button class="sk" style="--c:${D[st.day][4]}" data-s="${s.id}" aria-pressed="${s.id===st.sk}"><b>${esc(nm(s))}</b><span class="soft">${o.p&&s.p?(km(o.p,s.p)?km(o.p,s.p)+' '+L('km à vol d’oiseau','كلم خط مستقيم'):L('sur place','في عين المكان')):''}</span></button>`).join('')}
+function plan(){const s=cur(),o=C.find(x=>x.id===st.from),ga=C.filter(c=>c.t),same=o.id===s.id,near=s.p?ga.slice().sort((a,b)=>km(a.p,s.p)-km(b.p,s.p))[0]:C[2],dir=ga.some(c=>c.id===s.id);
+ const train=o.id==='here'||(o.t&&!same&&near.id!==o.id);if(!st.mode||(st.mode==='train'&&!train))st.mode=dir&&train?'train':'taxi';
+ $('go').textContent=L('Aller au souk de ','الذهاب إلى سوق ')+nm(s);$('note').textContent=L(s.f,s.r);
+ $('from').innerHTML=C.map(c=>`<option value="${c.id}"${c.id===st.from?' selected':''}>${esc(nm(c))}</option>`).join('');
+ const M=[['taxi','Grand taxi','طاكسي كبير'],['train','Train','قطار'],['bus','Car','حافلة'],['car','Voiture','سيارة']];
+ $('modes').innerHTML=M.map(m=>`<button data-m="${m[0]}" aria-pressed="${m[0]===st.mode}">${L(m[1],m[2])}</button>`).join('');
+ const a=nm(o),b=nm(s),g=nm(near),here=o.id==='here';let q;
+ if(same&&st.mode!=='train')q=[L('Tu es déjà dans la ville : rejoins le souk à pied ou en petit taxi.','أنت في المدينة: اذهب إلى السوق مشيا أو بطاكسي صغير.')];
+ else if(st.mode==='taxi')q=[L(here?'Va à la station de grands taxis la plus proche.':`Va à la station de grands taxis de ${a}.`,here?'اذهب إلى أقرب محطة للطاكسيات الكبيرة.':`اذهب إلى محطة الطاكسيات الكبيرة في ${a}.`),L(`Demande une place pour ${b}. S’il n’y a pas de ligne directe, passe par ${g}.`,`اطلب مقعدا إلى ${b}. إذا لم يوجد خط مباشر، مر عبر ${g}.`),L('Le taxi part quand il est plein : arrive tôt.','ينطلق الطاكسي عندما يمتلئ: احضر باكرا.')];
+ else if(st.mode==='bus')q=[L('Renseigne-toi à la gare routière : les jours de souk, des cars et des taxis font souvent la navette.','اسأل في المحطة الطرقية: في أيام السوق غالبا ما تتنقل حافلات وطاكسيات.'),L(`Demande l’arrêt de ${b} et l’heure du retour.`,`اسأل عن موقف ${b} وعن موعد العودة.`)];
+ else if(st.mode==='car')q=[L('Ouvre l’itinéraire pour voir la route et la durée du moment.','افتح المسار لمعرفة الطريق والمدة الحالية.'),L('Gare-toi à l’extérieur : les abords du souk sont vite pleins.','اركن سيارتك في الخارج: محيط السوق يمتلئ بسرعة.')];
+ else q=train?[L(here?`Prends le train jusqu’à la gare de ${g}.`:`Prends le train de ${a} à ${g}.`,here?`خذ القطار إلى محطة ${g}.`:`خذ القطار من ${a} إلى ${g}.`),dir?L('Finis à pied ou en petit taxi jusqu’au souk.','أكمل مشيا أو بطاكسي صغير إلى السوق.'):L(`Continue en grand taxi vers ${b}.`,`أكمل بطاكسي كبير نحو ${b}.`),L('Vérifie les horaires sur oncf-voyages.ma.','تحقق من المواعيد على oncf-voyages.ma.')]:[L('Le train n’est pas utile pour ce trajet. Choisis plutôt le grand taxi.','القطار غير مفيد لهذه الرحلة. اختر الطاكسي الكبير.')];
+ $('steps').innerHTML=q.map(x=>`<li>${esc(x)}</li>`).join('');
+ const u=new URLSearchParams({api:1,destination:`${s.g||s.n}, Province de ${s.v}, Maroc`,travelmode:st.mode==='train'||st.mode==='bus'?'transit':'driving'});if(!here)u.set('origin',o.n+', Maroc');$('route').href='https://www.google.com/maps/dir/?'+u;$('route').textContent=L('Ouvrir l’itinéraire dans Google Maps','افتح المسار في خرائط Google')}
+function prices(){const s=cur(),v=price(s),any=!!saved[s.id];$('tag').textContent=Object.keys(saved).length?L('Les prix marqués « exemple » sont fictifs.','الأثمنة المكتوب عليها «مثال» خيالية.'):L('Prix d’exemple, fictifs : à remplacer par de vrais relevés','أثمنة خيالية للتوضيح: يجب تعويضها بأثمنة حقيقية');
+ $('ptitle').textContent=(st.edit?L('Modifier les prix : ','تعديل الأثمنة: '):L('Mon panier à ','قفتي في '))+nm(s);
+ $('items').innerHTML=G.map(g=>`<h4>${L(g[0],g[1])}</h4>`+g[2].map(j=>{const p=P[j];return `<div class="it"><div>${L(p[0],p[1])}<small>${L(p[2],p[3])}${any&&j>=saved[s.id].length?L(' (exemple)',' (مثال)'):''}</small></div>${st.edit?`<input id="p${j}" data-j="${j}" inputmode="decimal" aria-label="${L(p[0],p[1])}" value="${esc(st.draft[j])}"><span>${L('DH','درهم')}</span>`:`<span class="pu">${dh(v[j])}</span><div class="q"><button data-j="${j}" data-n="-1" aria-label="${L('Moins','ناقص')} ${L(p[0],p[1])}">−</button><output>${st.q[j]}</output><button data-j="${j}" data-n="1" aria-label="${L('Plus','زائد')} ${L(p[0],p[1])}">+</button></div>`}</div>`}).join('')).join('');
+ $('edit').textContent=st.edit?L('Enregistrer','حفظ'):L('Saisir de vrais prix','إدخال أثمنة حقيقية');$('cancel').hidden=!st.edit;bars()}
+function bars(){document.querySelectorAll('#scope button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===st.scope));
+ const r=(st.scope==='day'?of(st.day):S).map(s=>({s,t:price(s).reduce((a,x,j)=>a+x*st.q[j],0)})).sort((a,b)=>a.t-b.t),m=Math.max(...r.map(x=>x.t));
+ $('bars').innerHTML=m?r.map(({s,t})=>`<button data-s="${s.id}" class="${t===r[0].t?'min':''} ${s.id===st.sk?'cur':''}"><span class="t"><span>${esc(nm(s))}, ${s.d.map(dn).join(L(' et ',' و')).toLowerCase()}${saved[s.id]||!Object.keys(saved).length?'':L(' (exemple)',' (مثال)')}</span><span>${dh(t)}</span></span><span class="b" style="display:block;width:${t/m*100}%"></span></button>`).join(''):`<p>${L('Ajoute un produit avec le bouton + pour comparer.','أضف منتوجا بزر + للمقارنة.')}</p>`}
+function draw(){const ar=st.l==='ar',r=document.documentElement;r.lang=st.l;r.dir=ar?'rtl':'ltr';document.querySelectorAll('[data-i]').forEach(e=>e.textContent=ar?AR[e.dataset.i]:e.dataset.fr);$('lang').textContent=ar?'Français':'العربية';$('lang').lang=ar?'fr':'ar';days();when();map();list();plan();prices()}
+const goSouk=(id,move)=>{const s=S.find(x=>x.id===id);st.sk=id;if(!s.d.includes(st.day))st.day=s.d[0];st.mode=null;st.edit=false;$('msg').textContent='';draw()};
+$('lang').onclick=()=>{st.l=st.l==='fr'?'ar':'fr';keep();draw()};
+$('days').onclick=e=>{const b=e.target.closest('[data-d]');if(b){pick(+b.dataset.d);document.querySelector(`[data-d="${st.day}"]`).focus({preventScroll:true})}};
+$('list').onclick=$('map').onclick=$('bars').onclick=e=>{const b=e.target.closest('[data-s]');if(b)goSouk(b.dataset.s)};
+$('map').onkeydown=e=>{const b=e.target.closest('[data-s]');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();goSouk(b.dataset.s)}};
+$('from').onchange=e=>{st.from=e.target.value;st.mode=null;keep();map();list();plan()};
+$('modes').onclick=e=>{const b=e.target.closest('[data-m]');if(b){st.mode=b.dataset.m;plan()}};
+$('scope').onclick=e=>{const b=e.target.closest('[data-s]');if(b){st.scope=b.dataset.s;bars()}};
+$('items').onclick=e=>{const b=e.target.closest('[data-n]');if(b){const j=+b.dataset.j;st.q[j]=Math.min(99,Math.max(0,st.q[j]+ +b.dataset.n));b.parentNode.querySelector('output').textContent=st.q[j];keep();bars()}};
+$('items').oninput=e=>{if(st.edit)st.draft[+e.target.dataset.j]=e.target.value};
+$('cancel').onclick=()=>{st.edit=false;st.draft=null;$('msg').textContent='';prices()};
+$('edit').onclick=async()=>{const s=cur();if(!st.edit){st.edit=true;st.draft=price(s).map(String);$('msg').textContent='';prices();return}
+ const v=st.draft.map(x=>parseFloat(String(x).replace(',','.')));if(v.some(x=>!(x>0&&x<10000))){$('msg').textContent=L('Chaque prix doit être un nombre supérieur à 0.','يجب أن يكون كل ثمن رقما أكبر من 0.');return}
+ if(!db){$('msg').textContent=L('Enregistrement impossible ici : ouvre le site avec ton compte Claude.','لا يمكن الحفظ هنا: افتح الموقع بحسابك في Claude.');return}
+ $('edit').disabled=true;try{await db.doc('prices/'+s.id).set({v,at:new Date().toISOString()});saved[s.id]=v;st.edit=false;st.draft=null;$('msg').textContent=L('Prix enregistrés pour tous les visiteurs.','تم حفظ الأثمنة لجميع الزوار.');prices()}catch{$('msg').textContent=L('Non enregistré. Seul le propriétaire du site peut modifier les prix.','لم يتم الحفظ. وحده صاحب الموقع يمكنه تعديل الأثمنة.')}$('edit').disabled=false};
+let w=innerWidth<760;addEventListener('resize',()=>{if(w!==(innerWidth<760)){w=!w;days()}});
+const start=d=>{if(d&&d.q){st={...st,...d,q:pad(d.q)};if(st.draft){const b=price(S.find(s=>s.id===st.sk)||S[0]);st.draft=b.map((x,j)=>st.draft[j]??String(x))}}pick0()};function pick0(){const e=st.edit,dr=st.draft,m=st.mode;if(!of(st.day).some(s=>s.id===st.sk))st.sk=of(st.day)[0].id;st.edit=e&&!!dr;st.mode=m;draw()}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>st);pick0();if(hot?.ready)hot.ready(start);else if(hot?.data)start(hot.data);
+(async()=>{try{db=await window.claude?.use?.('db')||null;if(!db)return;db.collection('prices').onSnapshot(sn=>{const n={};sn.docs.forEach(d=>{const v=d.data()?.v;if(S.some(s=>s.id===d.id)&&Array.isArray(v)&&v.length>=9&&v.length<=P.length&&v.every(x=>typeof x==='number'&&x>0))n[d.id]=v});saved=n;if(!st.edit)prices();else bars()},()=>{})}catch{}})();
+}
+</script></body></html>
